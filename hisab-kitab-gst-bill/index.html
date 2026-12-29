@@ -9,29 +9,21 @@
   <meta property="og:title" content="Hisab Kitab &amp; GST Bill — Android &amp; Windows PC" />
   <meta property="og:description" content="Offline Udhar Khata, GST Invoicing, Voice Assistant, Stock, Thermal Printing &amp; Google Drive Sync." />
   <meta property="og:image" content="./assets/FeatureGraphic_1024x500.png" />
-  <!-- Google Analytics 4 (GA4) — Tracks Page Visits, Google Play Clicks & Microsoft Store Clicks -->
+  <!-- Google tag (gtag.js) — Tracks Page Visits, Google Play Clicks & Microsoft Store Clicks -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-MNDYQD3JD2"></script>
   <script>
-    window.HK_GA4_ID = ''; // Paste your G-XXXXXXXXXX Measurement ID here to activate live analytics
     window.dataLayer = window.dataLayer || [];
     function gtag(){ dataLayer.push(arguments); }
-    if (window.HK_GA4_ID) {
-      var s = document.createElement('script');
-      s.async = true;
-      s.src = 'https://www.googletagmanager.com/gtag/js?id=' + window.HK_GA4_ID;
-      document.head.appendChild(s);
-      gtag('js', new Date());
-      gtag('config', window.HK_GA4_ID);
-    }
+    gtag('js', new Date());
+    gtag('config', 'G-MNDYQD3JD2');
     function trackStoreClick(storeName, placement) {
-      if (window.HK_GA4_ID) {
-        gtag('event', 'click_' + storeName, {
-          event_category: 'store_download',
-          event_label: placement,
-          store: storeName,
-          placement: placement,
-          transport_type: 'beacon'
-        });
-      }
+      gtag('event', 'click_' + storeName, {
+        event_category: 'store_download',
+        event_label: placement,
+        store: storeName,
+        placement: placement,
+        transport_type: 'beacon'
+      });
     }
   </script>
   <style>
