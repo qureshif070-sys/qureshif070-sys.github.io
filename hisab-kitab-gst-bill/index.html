@@ -286,6 +286,24 @@
     .section-head h2 { margin: 0 0 12px; font-size: clamp(1.75rem, 3.2vw, 2.45rem); letter-spacing: -0.025em; line-height: 1.18; }
     .section-head p { margin: 0; color: var(--slate-500); font-size: 1.04rem; }
 
+    /* Official 30s Promo Video Showcase */
+    .promo-video-wrap {
+      max-width: 960px;
+      margin: 0 auto 38px;
+      background: var(--slate-900);
+      border-radius: 24px;
+      overflow: hidden;
+      border: 2px solid #1e293b;
+      box-shadow: var(--shadow-lg);
+      color: #fff;
+    }
+    .promo-video-wrap video {
+      width: 100%;
+      display: block;
+      background: #020617;
+      aspect-ratio: 16 / 9;
+    }
+
     /* Short Video Demos Section */
     .videos-grid {
       display: grid;
@@ -867,9 +885,29 @@
   <section id="demos">
     <div class="container">
       <div class="section-head">
-        <span class="eyebrow">Live Animated Product Demos</span>
-        <h2>Watch How Fast GST Billing &amp; Voice Assistant Work</h2>
-        <p>Interactive short video walkthroughs — click Play, Pause, or Replay anytime.</p>
+        <span class="eyebrow">Official App Promo &amp; Demos</span>
+        <h2>Watch Hisab Kitab &amp; GST Bill in Action (30-Sec HD)</h2>
+        <p>Watch the 30-second Full-HD overview below, or explore the interactive GST Billing &amp; Voice Assistant demos.</p>
+      </div>
+
+      <!-- Featured 30-Second Full-HD Promo Video -->
+      <div class="promo-video-wrap">
+        <div class="video-topbar">
+          <div class="video-title-wrap">
+            <span class="live-dot"></span>
+            <strong>Official 30-Second Promo — Android + Windows PC</strong>
+          </div>
+          <span class="video-badge">1080p HD &bull; With Audio</span>
+        </div>
+        <video
+          controls
+          playsinline
+          preload="metadata"
+          poster="./assets/FeatureGraphic_1024x500.png"
+          onplay="if (!window._promoPlayed) { window._promoPlayed = true; gtag('event', 'play_promo_video', { event_category: 'video', event_label: '30s_hd_promo' }); }">
+          <source src="./assets/promo_30s.mp4" type="video/mp4" />
+          Your browser does not support HTML5 video.
+        </video>
       </div>
 
       <div class="videos-grid">
