@@ -3,79 +3,1442 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hisab Kitab &amp; GST Bill — Offline Udhar Khata, GST Billing &amp; Stock</title>
+  <title>Hisab Kitab &amp; GST Bill — Offline Udhar Khata, GST Billing &amp; Stock for Android &amp; Windows PC</title>
+  <meta name="description" content="Fast, 100% offline-first Digital Udhar Khata, GST &amp; Non-GST Billing, Voice Assistant, Stock Management, PDF Tools, and Two-Way Android + Windows PC Sync." />
+  <link rel="icon" type="image/png" href="./assets/AppIcon_512x512.png" />
+  <meta property="og:title" content="Hisab Kitab &amp; GST Bill — Android &amp; Windows PC" />
+  <meta property="og:description" content="Offline Udhar Khata, GST Invoicing, Voice Assistant, Stock, Thermal Printing &amp; Google Drive Sync." />
+  <meta property="og:image" content="./assets/FeatureGraphic_1024x500.png" />
+  <!-- Google Analytics 4 (GA4) — Tracks Page Visits, Google Play Clicks & Microsoft Store Clicks -->
+  <script>
+    window.HK_GA4_ID = ''; // Paste your G-XXXXXXXXXX Measurement ID here to activate live analytics
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){ dataLayer.push(arguments); }
+    if (window.HK_GA4_ID) {
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=' + window.HK_GA4_ID;
+      document.head.appendChild(s);
+      gtag('js', new Date());
+      gtag('config', window.HK_GA4_ID);
+    }
+    function trackStoreClick(storeName, placement) {
+      if (window.HK_GA4_ID) {
+        gtag('event', 'click_' + storeName, {
+          event_category: 'store_download',
+          event_label: placement,
+          store: storeName,
+          placement: placement,
+          transport_type: 'beacon'
+        });
+      }
+    }
+  </script>
   <style>
-    :root { --primary: #047857; --primary-dark: #065f46; --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #475569; --border: #e2e8f0; }
+    :root {
+      --emerald-950: #022c22;
+      --emerald-900: #064e3b;
+      --emerald-800: #065f46;
+      --emerald-700: #047857;
+      --emerald-600: #059669;
+      --emerald-500: #10b981;
+      --emerald-100: #d1fae5;
+      --emerald-50: #ecfdf5;
+      --slate-950: #020617;
+      --slate-900: #0f172a;
+      --slate-800: #1e293b;
+      --slate-700: #334155;
+      --slate-500: #64748b;
+      --slate-200: #e2e8f0;
+      --slate-100: #f1f5f9;
+      --slate-50: #f8fafc;
+      --amber-500: #f59e0b;
+      --red-600: #dc2626;
+      --radius: 18px;
+      --shadow-sm: 0 2px 10px rgba(15, 23, 42, 0.06);
+      --shadow-lg: 0 20px 50px rgba(2, 44, 34, 0.16);
+    }
+
     * { box-sizing: border-box; }
-    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
-    header { background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: #fff; padding: 56px 20px; text-align: center; }
-    header h1 { margin: 0 0 12px; font-size: 2.2rem; }
-    header p { margin: 0 auto 24px; max-width: 680px; opacity: 0.94; font-size: 1.08rem; }
-    .btn-row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
-    .btn { display: inline-block; padding: 12px 22px; border-radius: 10px; font-weight: 600; text-decoration: none; }
-    .btn-white { background: #fff; color: var(--primary-dark); }
-    .btn-outline { border: 1.5px solid rgba(255,255,255,0.75); color: #fff; }
-    main { max-width: 960px; margin: 36px auto; padding: 0 20px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 18px; margin-bottom: 36px; }
-    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 22px; box-shadow: 0 1px 3px rgba(0,0,0,0.04); }
-    .card h3 { margin: 0 0 8px; color: var(--primary-dark); font-size: 1.1rem; }
-    .card p { margin: 0; color: var(--muted); font-size: 0.95rem; }
-    footer { text-align: center; padding: 28px 20px; color: var(--muted); font-size: 0.9rem; border-top: 1px solid var(--border); margin-top: 40px; }
-    footer a { color: var(--primary); text-decoration: none; margin: 0 10px; font-weight: 500; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      color: var(--slate-900);
+      background: #ffffff;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 22px; }
+
+    /* Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--slate-200);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--slate-900);
+      font-weight: 800;
+      font-size: 1.12rem;
+      letter-spacing: -0.02em;
+    }
+    .brand img {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(4, 120, 87, 0.25);
+    }
+    .nav-links { display: flex; align-items: center; gap: 22px; }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--slate-700);
+      font-weight: 600;
+      font-size: 0.94rem;
+      transition: color 0.18s;
+    }
+    .nav-links a:hover { color: var(--emerald-700); }
+    .nav-cta {
+      background: var(--emerald-700);
+      color: #fff !important;
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      text-decoration: none;
+      box-shadow: 0 4px 14px rgba(4, 120, 87, 0.28);
+      transition: transform 0.15s, background 0.15s;
+      display: inline-block;
+    }
+    .nav-cta:hover { background: var(--emerald-800); transform: translateY(-1px); }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background: radial-gradient(circle at 80% 10%, rgba(16, 185, 129, 0.24), transparent 45%),
+                  linear-gradient(135deg, var(--emerald-950) 0%, var(--emerald-900) 52%, var(--slate-900) 100%);
+      color: #fff;
+      padding: 72px 0 88px;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 44px;
+      align-items: center;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(16, 185, 129, 0.18);
+      border: 1px solid rgba(167, 243, 208, 0.35);
+      color: var(--emerald-100);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+    .hero h1 {
+      margin: 0 0 16px;
+      font-size: clamp(2.1rem, 4.1vw, 3.25rem);
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+    }
+    .hero h1 span { color: #6ee7b7; }
+    .hero-sub {
+      margin: 0 0 26px;
+      color: #d1fae5;
+      font-size: 1.08rem;
+      max-width: 560px;
+    }
+
+    /* Store Buttons (3 Platforms) */
+    .store-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .store-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      padding: 12px 18px;
+      border-radius: 14px;
+      text-decoration: none;
+      font-weight: 700;
+      transition: transform 0.18s, box-shadow 0.18s, background 0.18s;
+    }
+    .store-btn:hover { transform: translateY(-2px); }
+    .store-btn-play {
+      background: #ffffff;
+      color: var(--slate-900);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.25);
+    }
+    .store-btn-ms {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      border: 1.5px solid rgba(255, 255, 255, 0.45);
+      backdrop-filter: blur(8px);
+    }
+    .store-btn-ms:hover { background: rgba(255, 255, 255, 0.22); }
+    .store-btn-exe {
+      background: linear-gradient(135deg, #10b981, #047857);
+      color: #ffffff;
+      border: 1.5px solid rgba(167, 243, 208, 0.55);
+      box-shadow: 0 8px 22px rgba(4, 120, 87, 0.35);
+    }
+    .store-btn-exe:hover { filter: brightness(1.07); }
+    .store-btn small {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 600;
+      opacity: 0.85;
+      line-height: 1.1;
+    }
+    .store-btn strong {
+      display: block;
+      font-size: 0.96rem;
+      line-height: 1.25;
+    }
+
+    .trust-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 20px;
+      font-size: 0.88rem;
+      color: #a7f3d0;
+      font-weight: 600;
+    }
+
+    /* Hero Visual Stage */
+    .hero-visual {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 450px;
+    }
+    .hero-desktop-frame {
+      width: 100%;
+      max-width: 540px;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 2px solid rgba(255, 255, 255, 0.24);
+      box-shadow: 0 28px 65px rgba(0, 0, 0, 0.45);
+      transform: translateX(20px) translateY(-14px);
+    }
+    .hero-desktop-frame img { width: 100%; display: block; }
+    .hero-phone-frame {
+      position: absolute;
+      left: -8px;
+      bottom: -18px;
+      width: 205px;
+      border-radius: 26px;
+      overflow: hidden;
+      border: 4px solid #0f172a;
+      box-shadow: 0 24px 55px rgba(0, 0, 0, 0.55);
+      background: #0f172a;
+    }
+    .hero-phone-frame img { width: 100%; display: block; }
+
+    /* Metrics Strip */
+    .metrics-bar {
+      background: var(--slate-50);
+      border-bottom: 1px solid var(--slate-200);
+      padding: 26px 0;
+    }
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+      text-align: center;
+    }
+    .metric-item strong { display: block; font-size: 1.6rem; color: var(--emerald-700); letter-spacing: -0.02em; }
+    .metric-item span { font-size: 0.88rem; color: var(--slate-500); font-weight: 600; }
+
+    /* Sections */
+    section { padding: 80px 0; }
+    .section-alt { background: var(--slate-50); }
+    .section-head { text-align: center; max-width: 740px; margin: 0 auto 44px; }
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--emerald-700);
+      background: var(--emerald-50);
+      border: 1px solid var(--emerald-100);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    .section-head h2 { margin: 0 0 12px; font-size: clamp(1.75rem, 3.2vw, 2.45rem); letter-spacing: -0.025em; line-height: 1.18; }
+    .section-head p { margin: 0; color: var(--slate-500); font-size: 1.04rem; }
+
+    /* Short Video Demos Section */
+    .videos-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 28px;
+    }
+    .video-card {
+      background: var(--slate-900);
+      border-radius: 24px;
+      overflow: hidden;
+      border: 1.5px solid #1e293b;
+      box-shadow: var(--shadow-lg);
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+    }
+    .video-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 22px;
+      background: rgba(255, 255, 255, 0.05);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .video-title-wrap { display: flex; align-items: center; gap: 10px; }
+    .live-dot {
+      width: 10px; height: 10px; border-radius: 50%;
+      background: #10b981;
+      box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.25);
+      animation: pulse 1.6s infinite;
+    }
+    @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.45; } }
+    .video-topbar strong { font-size: 1.02rem; }
+    .video-badge {
+      font-size: 0.75rem; font-weight: 700;
+      background: rgba(16, 185, 129, 0.2);
+      color: #6ee7b7;
+      padding: 4px 10px; border-radius: 999px;
+    }
+
+    .video-stage {
+      position: relative;
+      height: 410px;
+      padding: 20px;
+      background: radial-gradient(circle at 50% 0%, #064e3b 0%, #0f172a 75%);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+    .v-screen {
+      background: #ffffff;
+      color: var(--slate-900);
+      border-radius: 18px;
+      padding: 16px;
+      height: 318px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      overflow: hidden;
+      position: relative;
+    }
+    .v-header {
+      background: var(--emerald-700);
+      color: #fff;
+      border-radius: 12px;
+      padding: 10px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+    .v-pill {
+      background: rgba(255,255,255,0.2);
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.73rem;
+    }
+    .v-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-radius: 11px;
+      padding: 9px 12px;
+      font-size: 0.84rem;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: all 0.38s ease;
+    }
+    .v-row.show { opacity: 1; transform: translateY(0); }
+    .v-row strong { display: block; color: var(--slate-900); }
+    .v-row small { color: var(--slate-500); font-size: 0.74rem; }
+    .v-amt { font-weight: 800; color: var(--emerald-700); font-size: 0.92rem; }
+    .v-total {
+      margin-top: auto;
+      background: var(--emerald-50);
+      border: 1.5px solid #6ee7b7;
+      border-radius: 12px;
+      padding: 10px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      opacity: 0;
+      transform: scale(0.96);
+      transition: all 0.38s ease;
+    }
+    .v-total.show { opacity: 1; transform: scale(1); }
+    .v-toast {
+      position: absolute;
+      left: 16px; right: 16px; bottom: 14px;
+      background: #064e3b;
+      color: #fff;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 0.83rem;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      opacity: 0;
+      transform: translateY(16px);
+      transition: all 0.35s ease;
+      box-shadow: 0 10px 25px rgba(2, 44, 34, 0.4);
+    }
+    .v-toast.show { opacity: 1; transform: translateY(0); }
+
+    /* Voice Waveform inside Video 2 */
+    .voice-mic-box {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: linear-gradient(135deg, #ecfdf5, #f0fdfa);
+      border: 1.5px solid #a7f3d0;
+      border-radius: 14px;
+      padding: 12px 14px;
+    }
+    .mic-circle {
+      width: 44px; height: 44px; border-radius: 50%;
+      background: var(--emerald-700);
+      color: #fff;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.25rem;
+      flex-shrink: 0;
+      box-shadow: 0 0 0 6px rgba(16, 185, 129, 0.22);
+    }
+    .wave-bars {
+      display: flex; align-items: center; gap: 4px; height: 28px;
+    }
+    .wave-bars span {
+      width: 4px; border-radius: 4px;
+      background: var(--emerald-600);
+      height: 8px;
+      transition: height 0.15s;
+    }
+    .wave-bars.active span { animation: wave 0.7s infinite ease-in-out alternate; }
+    .wave-bars.active span:nth-child(2) { animation-delay: 0.12s; }
+    .wave-bars.active span:nth-child(3) { animation-delay: 0.24s; }
+    .wave-bars.active span:nth-child(4) { animation-delay: 0.36s; }
+    .wave-bars.active span:nth-child(5) { animation-delay: 0.18s; }
+    .wave-bars.active span:nth-child(6) { animation-delay: 0.3s; }
+    .wave-bars.active span:nth-child(7) { animation-delay: 0.08s; }
+    @keyframes wave { from { height: 6px; } to { height: 26px; } }
+
+    .voice-bubble-user {
+      align-self: flex-end;
+      background: var(--emerald-700);
+      color: #fff;
+      padding: 9px 14px;
+      border-radius: 14px 14px 4px 14px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      max-width: 88%;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: all 0.35s ease;
+    }
+    .voice-bubble-user.show { opacity: 1; transform: translateY(0); }
+
+    .voice-answer-card {
+      background: var(--slate-50);
+      border: 1.5px solid #a7f3d0;
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 0.84rem;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: all 0.35s ease;
+    }
+    .voice-answer-card.show { opacity: 1; transform: translateY(0); }
+    .voice-kpi-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 8px 0; }
+    .voice-kpi {
+      background: #fff; border: 1px solid var(--slate-200);
+      border-radius: 10px; padding: 7px 10px;
+    }
+    .voice-kpi small { display: block; color: var(--slate-500); font-size: 0.7rem; font-weight: 700; }
+    .voice-kpi strong { font-size: 0.96rem; color: var(--emerald-700); }
+    .voice-actions { display: flex; gap: 8px; margin-top: 6px; }
+    .voice-chip {
+      background: var(--emerald-700); color: #fff;
+      border-radius: 8px; padding: 5px 10px;
+      font-size: 0.74rem; font-weight: 700;
+    }
+    .voice-chip.alt { background: var(--slate-900); }
+
+    .v-caption {
+      font-size: 0.86rem;
+      color: #d1fae5;
+      font-weight: 600;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 10px;
+    }
+
+    .video-controls {
+      padding: 14px 20px 18px;
+      background: #020617;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .v-progress-track {
+      height: 6px;
+      background: rgba(255, 255, 255, 0.14);
+      border-radius: 999px;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .v-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #10b981, #34d399);
+      transition: width 0.2s linear;
+    }
+    .v-ctrl-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .v-btn {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 9px;
+      padding: 6px 14px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .v-btn:hover { background: var(--emerald-700); border-color: var(--emerald-600); }
+    .v-time { font-size: 0.8rem; color: #94a3b8; font-weight: 600; }
+
+    /* PC + Mobile Gallery */
+    .gallery-filters {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 32px;
+    }
+    .tab-btn {
+      border: 1.5px solid var(--slate-200);
+      background: #fff;
+      color: var(--slate-700);
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: all 0.18s;
+    }
+    .tab-btn:hover { border-color: var(--emerald-500); color: var(--emerald-700); }
+    .tab-btn.active {
+      background: var(--emerald-700);
+      border-color: var(--emerald-700);
+      color: #fff;
+      box-shadow: 0 8px 20px rgba(4, 120, 87, 0.24);
+    }
+
+    .gallery-pc-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+      margin-bottom: 28px;
+    }
+    .gallery-mobile-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+    .shot-card {
+      background: #fff;
+      border: 1px solid var(--slate-200);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+    }
+    .shot-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--emerald-500);
+      box-shadow: var(--shadow-lg);
+    }
+    .shot-card img { width: 100%; display: block; }
+    .shot-meta { padding: 14px 16px; }
+    .shot-tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--emerald-50);
+      color: var(--emerald-700);
+      margin-bottom: 6px;
+    }
+    .shot-tag.pc { background: #eff6ff; color: #1d4ed8; }
+    .shot-meta h4 { margin: 0 0 4px; font-size: 0.98rem; }
+    .shot-meta p { margin: 0; font-size: 0.84rem; color: var(--slate-500); }
+    .hidden { display: none !important; }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: rgba(2, 6, 23, 0.88);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox-inner {
+      max-width: 1120px;
+      max-height: 92vh;
+      text-align: center;
+      position: relative;
+    }
+    .lightbox-inner img {
+      max-width: 100%;
+      max-height: 82vh;
+      border-radius: 16px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6);
+    }
+    .lightbox-cap { color: #fff; font-weight: 700; margin-top: 12px; font-size: 1rem; }
+    .lightbox-close {
+      position: fixed;
+      top: 20px; right: 26px;
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff; border: none;
+      width: 44px; height: 44px; border-radius: 50%;
+      font-size: 1.5rem; cursor: pointer;
+    }
+
+    /* Feature Grid */
+    .features-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .feat-card {
+      background: #fff;
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.18s, border-color 0.18s;
+    }
+    .feat-card:hover { transform: translateY(-4px); border-color: var(--emerald-500); }
+    .feat-icon {
+      width: 46px; height: 46px; border-radius: 14px;
+      background: var(--emerald-50); color: var(--emerald-700);
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 1.4rem; margin-bottom: 14px;
+    }
+    .feat-card h3 { margin: 0 0 8px; font-size: 1.1rem; }
+    .feat-card p { margin: 0; color: var(--slate-500); font-size: 0.93rem; }
+
+    /* Sync Flow */
+    .steps-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+    .step-card { background: #fff; border: 1px solid var(--slate-200); border-radius: var(--radius); padding: 22px; }
+    .step-num {
+      width: 36px; height: 36px; border-radius: 10px;
+      background: var(--emerald-700); color: #fff; font-weight: 800;
+      display: inline-flex; align-items: center; justify-content: center; margin-bottom: 12px;
+    }
+    .step-card h4 { margin: 0 0 6px; font-size: 1.04rem; }
+    .step-card p { margin: 0; color: var(--slate-500); font-size: 0.91rem; }
+
+    /* PC Spotlight */
+    .pc-spotlight {
+      background: linear-gradient(135deg, var(--slate-900), var(--emerald-950));
+      color: #fff;
+      border-radius: 28px;
+      padding: 44px;
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 36px;
+      align-items: center;
+      box-shadow: var(--shadow-lg);
+    }
+    .pc-spotlight h2 { margin: 0 0 12px; font-size: 1.95rem; line-height: 1.2; }
+    .pc-spotlight p { color: #cbd5e1; margin: 0 0 20px; }
+    .pc-pills { display: flex; flex-wrap: wrap; gap: 9px; margin-bottom: 24px; }
+    .pc-pills span {
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(110, 231, 183, 0.3);
+      color: #d1fae5; padding: 6px 12px; border-radius: 999px;
+      font-size: 0.84rem; font-weight: 600;
+    }
+    .pc-shot {
+      border-radius: 16px; overflow: hidden;
+      border: 2px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 24px 55px rgba(0, 0, 0, 0.45);
+    }
+    .pc-shot img { width: 100%; display: block; }
+
+    /* Pricing */
+    .pricing-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 26px; max-width: 880px; margin: 0 auto; }
+    .price-card {
+      background: #fff; border: 1.5px solid var(--slate-200);
+      border-radius: 24px; padding: 32px; display: flex; flex-direction: column;
+    }
+    .price-card.featured {
+      border-color: var(--emerald-600);
+      background: linear-gradient(180deg, #ffffff 0%, var(--emerald-50) 100%);
+      box-shadow: var(--shadow-lg); position: relative;
+    }
+    .best-badge {
+      position: absolute; top: -13px; right: 24px;
+      background: var(--emerald-700); color: #fff;
+      font-size: 0.74rem; font-weight: 800; padding: 5px 14px; border-radius: 999px;
+    }
+    .price-amount { font-size: 2.25rem; font-weight: 800; margin: 10px 0 4px; }
+    .price-amount span { font-size: 1rem; font-weight: 600; color: var(--slate-500); }
+    .price-sub { color: var(--emerald-700); font-weight: 700; font-size: 0.9rem; margin-bottom: 18px; }
+    .check-list { list-style: none; padding: 0; margin: 0 0 24px; display: grid; gap: 11px; }
+    .check-list li { display: flex; align-items: flex-start; gap: 10px; font-weight: 500; color: var(--slate-700); }
+    .check-dot {
+      flex-shrink: 0; width: 22px; height: 22px; border-radius: 999px;
+      background: var(--emerald-100); color: var(--emerald-800);
+      display: inline-flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 0.78rem; margin-top: 2px;
+    }
+
+    /* FAQ */
+    .faq-list { max-width: 820px; margin: 0 auto; display: grid; gap: 14px; }
+    .faq-item { background: #fff; border: 1px solid var(--slate-200); border-radius: 16px; overflow: hidden; }
+    .faq-q {
+      width: 100%; background: none; border: none; padding: 19px 24px;
+      text-align: left; font-size: 1.02rem; font-weight: 700; color: var(--slate-900);
+      display: flex; justify-content: space-between; align-items: center; cursor: pointer;
+    }
+    .faq-a { display: none; padding: 0 24px 19px; color: var(--slate-500); font-size: 0.95rem; }
+    .faq-item.open .faq-a { display: block; }
+    .faq-item.open .faq-plus { transform: rotate(45deg); }
+    .faq-plus { font-size: 1.4rem; color: var(--emerald-700); transition: transform 0.2s; }
+
+    /* CTA */
+    .cta-banner {
+      background: linear-gradient(135deg, var(--emerald-700), var(--emerald-950));
+      color: #fff; border-radius: 28px; padding: 54px 32px;
+      text-align: center; box-shadow: var(--shadow-lg);
+    }
+    .cta-banner h2 { margin: 0 0 12px; font-size: clamp(1.7rem, 3vw, 2.35rem); }
+    .cta-banner p { margin: 0 auto 26px; max-width: 640px; color: var(--emerald-100); font-size: 1.04rem; }
+    .cta-banner .store-buttons { justify-content: center; margin-bottom: 0; }
+
+    /* Footer */
+    footer { background: var(--slate-950); color: #94a3b8; padding: 48px 0 34px; margin-top: 72px; }
+    .footer-grid {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 20px; padding-bottom: 24px; border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 20px; }
+    .footer-links a { color: #cbd5e1; text-decoration: none; font-weight: 600; font-size: 0.92rem; }
+    .footer-links a:hover { color: #6ee7b7; }
+    .footer-bottom { padding-top: 20px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 0.87rem; }
+
+    @media (max-width: 980px) {
+      .hero-grid, .videos-grid, .pc-spotlight, .pricing-grid { grid-template-columns: 1fr; }
+      .gallery-pc-grid, .features-grid { grid-template-columns: repeat(2, 1fr); }
+      .gallery-mobile-grid, .steps-grid, .metrics-grid { grid-template-columns: repeat(2, 1fr); }
+      .nav-links { display: none; }
+      .hero-visual { min-height: 360px; margin-top: 12px; }
+      .hero-desktop-frame { transform: none; }
+      .hero-phone-frame { width: 155px; left: 8px; bottom: -16px; }
+    }
+    @media (max-width: 620px) {
+      .gallery-pc-grid, .gallery-mobile-grid, .features-grid, .steps-grid { grid-template-columns: 1fr; }
+      .pc-spotlight { padding: 24px; }
+      section { padding: 56px 0; }
+    }
   </style>
 </head>
 <body>
-  <header>
-    <h1>Hisab Kitab &amp; GST Bill</h1>
-    <p>Fast, offline-first Digital Udhar Khata, GST &amp; Non-GST Billing, Inventory &amp; Stock Management, Cash Book, PDF Tools, and Multi-Staff Local Sync for Android &amp; Windows PC.</p>
-    <div class="btn-row">
-      <a class="btn btn-white" href="https://play.google.com/store/apps/details?id=com.LedgerMate.myapp">Get on Google Play</a>
-      <a class="btn btn-outline" href="./privacy.html">Privacy Policy</a>
-      <a class="btn btn-outline" href="./terms.html">Terms of Service</a>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="container nav-inner">
+      <a class="brand" href="#">
+        <img src="./assets/AppIcon_512x512.png" alt="Hisab Kitab &amp; GST Bill icon" />
+        <span>Hisab Kitab &amp; GST Bill</span>
+      </a>
+      <div class="nav-links">
+        <a href="#demos">Video Demos</a>
+        <a href="#gallery">PC &amp; Mobile Gallery</a>
+        <a href="#features">Features</a>
+        <a href="#desktop">Windows PC</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+      </div>
+      <a class="nav-cta" href="#download">Download Free</a>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <header class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="hero-badge">Built for Indian Businesses &bull; 100% Offline-First</div>
+        <h1>Smart <span>Udhar Khata, GST Billing &amp; Voice</span> — On Mobile &amp; PC</h1>
+        <p class="hero-sub">
+          Create GST bills in 15 seconds, manage statement-style Khata, ask your offline Voice Assistant for instant reports, and sync seamlessly between <strong>Android</strong> and <strong>Windows PC</strong>.
+        </p>
+
+        <div class="store-buttons" id="download">
+          <a class="store-btn store-btn-play" href="https://play.google.com/store/apps/details?id=com.LedgerMate.myapp" target="_blank" rel="noopener" onclick="trackStoreClick('google_play','hero')">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M3.6 2.3C3.2 2.7 3 3.3 3 4.1v15.8c0 .8.2 1.4.6 1.8l.1.1 9-9v-.2l-9-9-.1.1z" fill="#0EA5E9"/><path d="M15.7 15.7l-3-3v-.2l3-3 .1.1 3.6 2c1 .6 1 1.5 0 2.1l-3.6 2-.1 0z" fill="#F59E0B"/><path d="M15.8 15.6L12.7 12.5 3.6 21.6c.3.4.9.4 1.6 0l10.6-6z" fill="#EF4444"/><path d="M15.8 9.4L5.2 3.4c-.7-.4-1.3-.3-1.6 0l9.1 9.1 3.1-3.1z" fill="#10B981"/></svg>
+            <div>
+              <small>GET IT ON</small>
+              <strong>Google Play (Android)</strong>
+            </div>
+          </a>
+
+          <a class="store-btn store-btn-ms" href="https://apps.microsoft.com/detail/9MZRK0XW0WT3" target="_blank" rel="noopener" onclick="trackStoreClick('microsoft_store','hero')">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="9.3" height="9.3" fill="#F25022"/><rect x="12.7" y="2" width="9.3" height="9.3" fill="#7FBA00"/><rect x="2" y="12.7" width="9.3" height="9.3" fill="#00A4EF"/><rect x="12.7" y="12.7" width="9.3" height="9.3" fill="#FFB900"/></svg>
+            <div>
+              <small>DOWNLOAD FOR WINDOWS 10/11</small>
+              <strong>Microsoft Store (PC)</strong>
+            </div>
+          </a>
+        </div>
+
+        <div class="trust-strip">
+          <span>&#10003; Works Without Internet</span>
+          <span>&#10003; 2-Way Google Drive Sync</span>
+          <span>&#10003; Thermal &amp; A4 GST Print</span>
+          <span>&#10003; Offline Voice Assistant</span>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-desktop-frame">
+          <img src="./assets/PC_1_Dashboard_1920x1080.png" alt="Hisab Kitab &amp; GST Bill Windows PC Dashboard" />
+        </div>
+        <div class="hero-phone-frame">
+          <img src="./assets/Phone_1_Dashboard_1080x1920.png" alt="Hisab Kitab &amp; GST Bill Android App Dashboard" />
+        </div>
+      </div>
     </div>
   </header>
 
-  <main>
-    <div class="grid">
-      <div class="card">
-        <h3>Digital Khata &amp; Party Ledger</h3>
-        <p>Track customer &amp; supplier balances, split payments (Cash + UPI + Bank), voice notes, bill photos, PDFs, and share instant statements.</p>
+  <!-- Quick Highlights Strip -->
+  <div class="metrics-bar">
+    <div class="container metrics-grid">
+      <div class="metric-item"><strong>100% Offline</strong><span>Zero Internet Needed for Billing</span></div>
+      <div class="metric-item"><strong>Android + PC</strong><span>Automatic 2-Way Drive Sync</span></div>
+      <div class="metric-item"><strong>15 Seconds</strong><span>Fast GST Bill + Thermal Print</span></div>
+      <div class="metric-item"><strong>Voice Ready</strong><span>English, Hindi &amp; Hinglish Queries</span></div>
+    </div>
+  </div>
+
+  <!-- Interactive Short Video Demos -->
+  <section id="demos">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Live Animated Product Demos</span>
+        <h2>Watch How Fast GST Billing &amp; Voice Assistant Work</h2>
+        <p>Interactive short video walkthroughs — click Play, Pause, or Replay anytime.</p>
       </div>
-      <div class="card">
-        <h3>GST &amp; Thermal Billing</h3>
-        <p>Create GST and non-GST sales, purchase bills, and estimates with HSN/SAC codes, batch tracking, unit conversions, and A4 or thermal receipts.</p>
-      </div>
-      <div class="card">
-        <h3>Stock &amp; Inventory Control</h3>
-        <p>Manage real-time item quantities, low-stock alerts, barcode scanning, batches, godowns, and bill of materials.</p>
-      </div>
-      <div class="card">
-        <h3>Google Drive Smart Sync</h3>
-        <p>Optional end-to-end backup and two-way smart sync between your Android phone and Windows PC using your own personal Google Drive account.</p>
-      </div>
-      <div class="card">
-        <h3>Offline Wi-Fi / LAN Multi-Staff</h3>
-        <p>Connect shop staff devices on local Wi-Fi or LAN with role permissions and automatic offline-first syncing without requiring internet.</p>
-      </div>
-      <div class="card">
-        <h3>Business Reports &amp; PDF Tools</h3>
-        <p>Export GST summaries, CA ZIP packs, Excel/CSV spreadsheets, profit &amp; loss reports, and manage business documents offline.</p>
+
+      <div class="videos-grid">
+        <!-- VIDEO DEMO 1: Creating GST Bill -->
+        <div class="video-card">
+          <div class="video-topbar">
+            <div class="video-title-wrap">
+              <span class="live-dot"></span>
+              <strong>Short Video 1: Creating a GST Bill</strong>
+            </div>
+            <span class="video-badge">0:15 Demo</span>
+          </div>
+          <div class="video-stage">
+            <div class="v-screen">
+              <div class="v-header">
+                <span>New GST Sale Invoice #INV-418</span>
+                <span class="v-pill" id="gst-step-badge">Step 1/4</span>
+              </div>
+              <div class="v-row" id="gst-r1">
+                <div><strong>Patel Supermart</strong><small>GSTIN: 27AABCU9603R1ZM &bull; Intra-State</small></div>
+                <span class="v-amt">Selected &#10003;</span>
+              </div>
+              <div class="v-row" id="gst-r2">
+                <div><strong>Basmati Rice 25kg (HSN 1006)</strong><small>4 Box &times; ₹2,400 &bull; 5% GST</small></div>
+                <span class="v-amt">₹10,080</span>
+              </div>
+              <div class="v-row" id="gst-r3">
+                <div><strong>Detergent Pack 24 Pcs (HSN 3402)</strong><small>2 Box &times; ₹1,500 &bull; 18% GST</small></div>
+                <span class="v-amt">₹3,540</span>
+              </div>
+              <div class="v-total" id="gst-tot">
+                <div>
+                  <strong style="display:block; color:#064e3b;">Grand Total (incl. CGST + SGST)</strong>
+                  <small style="color:#047857;">Taxable ₹12,600 + GST ₹1,020 &bull; UPI QR Ready</small>
+                </div>
+                <strong style="font-size:1.25rem; color:#064e3b;">₹13,620</strong>
+              </div>
+              <div class="v-toast" id="gst-toast">
+                <span>&#10003; GST PDF Shared on WhatsApp &amp; Sent to Thermal Printer!</span>
+                <span>58mm</span>
+              </div>
+            </div>
+            <div class="v-caption">
+              <span id="gst-cap">Step 1: Select GST party or walk-in customer...</span>
+              <span id="gst-timer" class="v-time">0:00 / 0:15</span>
+            </div>
+          </div>
+          <div class="video-controls">
+            <div class="v-progress-track" onclick="gstDemo.seek(event)">
+              <div class="v-progress-fill" id="gst-prog"></div>
+            </div>
+            <div class="v-ctrl-row">
+              <div>
+                <button class="v-btn" id="gst-play-btn" onclick="gstDemo.toggle()">Pause</button>
+                <button class="v-btn" onclick="gstDemo.restart()">Replay</button>
+              </div>
+              <span class="v-time">Auto-GST &bull; HSN/SAC &bull; Thermal Print</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- VIDEO DEMO 2: Offline Voice Assistant -->
+        <div class="video-card">
+          <div class="video-topbar">
+            <div class="video-title-wrap">
+              <span class="live-dot"></span>
+              <strong>Short Video 2: Offline Voice Assistant</strong>
+            </div>
+            <span class="video-badge">0:14 Demo</span>
+          </div>
+          <div class="video-stage">
+            <div class="v-screen">
+              <div class="v-header">
+                <span>Hisab Kitab Voice Assistant</span>
+                <span class="v-pill" id="vc-step-badge">0 ms Offline</span>
+              </div>
+              <div class="voice-mic-box">
+                <div class="mic-circle">&#127897;</div>
+                <div style="flex:1;">
+                  <strong style="font-size:0.86rem; display:block;" id="vc-status">Listening (English / Hindi / Hinglish)...</strong>
+                  <div class="wave-bars active" id="vc-wave">
+                    <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="voice-bubble-user" id="vc-user">
+                "Aaj ki total bikri aur Ramesh ka udhaar kitna hai?"
+              </div>
+
+              <div class="voice-answer-card" id="vc-ans">
+                <strong style="color:#064e3b;">Instant Shop Summary (Soundbox Reply ON)</strong>
+                <div class="voice-kpi-row">
+                  <div class="voice-kpi"><small>TODAY'S SALES</small><strong>₹48,950 (14 Bills)</strong></div>
+                  <div class="voice-kpi"><small>RAMESH UDHAR</small><strong style="color:#dc2626;">₹12,450 Due</strong></div>
+                </div>
+                <div class="voice-actions" id="vc-acts" style="opacity:0; transition:opacity 0.35s;">
+                  <span class="voice-chip">+ Sale Bill for Ramesh</span>
+                  <span class="voice-chip alt">Send WhatsApp Reminder</span>
+                </div>
+              </div>
+            </div>
+            <div class="v-caption">
+              <span id="vc-cap">Tap the Voice Mic &amp; speak naturally in Hindi or English...</span>
+              <span id="vc-timer" class="v-time">0:00 / 0:14</span>
+            </div>
+          </div>
+          <div class="video-controls">
+            <div class="v-progress-track" onclick="voiceDemo.seek(event)">
+              <div class="v-progress-fill" id="vc-prog"></div>
+            </div>
+            <div class="v-ctrl-row">
+              <div>
+                <button class="v-btn" id="vc-play-btn" onclick="voiceDemo.toggle()">Pause</button>
+                <button class="v-btn" onclick="voiceDemo.restart()">Replay</button>
+              </div>
+              <span class="v-time">100% Offline &bull; Hindi / Hinglish / English</span>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
+  </section>
 
-    <div class="card">
-      <h3>Contact &amp; Support</h3>
-      <p>For customer support, subscription inquiries, or data deletion requests, email us at <a href="mailto:qureshif070@gmail.com">qureshif070@gmail.com</a>.</p>
+  <!-- Full PC + Mobile App Image Gallery -->
+  <section id="gallery" class="section-alt">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">App Screenshots Gallery</span>
+        <h2>Inside Both Windows PC &amp; Android Mobile Apps</h2>
+        <p>Click any screenshot to zoom full-screen. Designed to stay clean, fast, and familiar on every device.</p>
+      </div>
+
+      <div class="gallery-filters">
+        <button class="tab-btn active" onclick="filterGallery('all', this)">All Screens (7)</button>
+        <button class="tab-btn" onclick="filterGallery('pc', this)">Windows PC App (3)</button>
+        <button class="tab-btn" onclick="filterGallery('mobile', this)">Android Mobile App (4)</button>
+      </div>
+
+      <!-- Windows PC Screenshots -->
+      <div class="gallery-pc-grid" id="gal-pc">
+        <div class="shot-card" onclick="openLightbox('./assets/PC_1_Dashboard_1920x1080.png', 'Windows PC — Business Dashboard, Live Sales Chart & Counter Sync')">
+          <img src="./assets/PC_1_Dashboard_1920x1080.png" alt="Windows PC Dashboard" />
+          <div class="shot-meta">
+            <span class="shot-tag pc">Windows PC</span>
+            <h4>Desktop Dashboard &amp; Live Sync</h4>
+            <p>KPI overview, 7-day sales chart, Ctrl+K quick search &amp; LAN staff status.</p>
+          </div>
+        </div>
+        <div class="shot-card" onclick="openLightbox('./assets/PC_2_Khata_Parties_1920x1080.png', 'Windows PC — Parties, Udhar Khata, Split Pay & Synced Attachments')">
+          <img src="./assets/PC_2_Khata_Parties_1920x1080.png" alt="Windows PC Parties & Khata" />
+          <div class="shot-meta">
+            <span class="shot-tag pc">Windows PC</span>
+            <h4>Parties, Khata &amp; Attachments</h4>
+            <p>Split Pay, bill photos, PDFs, voice notes &amp; instant PDF/Excel export.</p>
+          </div>
+        </div>
+        <div class="shot-card" onclick="openLightbox('./assets/PC_3_GST_Billing_Thermal_1920x1080.png', 'Windows PC — GST Tax Invoice, HSN/Units & Direct LAN Thermal Print (:9100)')">
+          <img src="./assets/PC_3_GST_Billing_Thermal_1920x1080.png" alt="Windows PC GST Billing & Thermal Print" />
+          <div class="shot-meta">
+            <span class="shot-tag pc">Windows PC</span>
+            <h4>GST Billing &amp; LAN Thermal Print</h4>
+            <p>Auto CGST/SGST, Box-to-Pcs units, F9 quick save &amp; ESC/POS TCP :9100.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Android Mobile Screenshots -->
+      <div class="gallery-mobile-grid" id="gal-mobile">
+        <div class="shot-card" onclick="openLightbox('./assets/Phone_1_Dashboard_1080x1920.png', 'Android Mobile — Smart Business Dashboard & Quick Actions')">
+          <img src="./assets/Phone_1_Dashboard_1080x1920.png" alt="Android Dashboard" />
+          <div class="shot-meta">
+            <span class="shot-tag">Android Mobile</span>
+            <h4>Smart Dashboard</h4>
+            <p>Sales, Udhar, Payables, Stock &amp; 1-tap quick billing.</p>
+          </div>
+        </div>
+        <div class="shot-card" onclick="openLightbox('./assets/Phone_2_Khata_Statement_1080x1920.png', 'Android Mobile — Statement-Style Digital Udhar Khata')">
+          <img src="./assets/Phone_2_Khata_Statement_1080x1920.png" alt="Android Statement Khata" />
+          <div class="shot-meta">
+            <span class="shot-tag">Android Mobile</span>
+            <h4>Statement Udhar Khata</h4>
+            <p>Chat-style entries with compact Photo, PDF &amp; Voice attachments.</p>
+          </div>
+        </div>
+        <div class="shot-card" onclick="openLightbox('./assets/Phone_3_GST_Billing_1080x1920.png', 'Android Mobile — Fast GST & Non-GST Billing + Thermal Print')">
+          <img src="./assets/Phone_3_GST_Billing_1080x1920.png" alt="Android GST Billing" />
+          <div class="shot-meta">
+            <span class="shot-tag">Android Mobile</span>
+            <h4>GST &amp; Thermal Billing</h4>
+            <p>HSN/SAC, Box/Pcs units, UPI QR &amp; WhatsApp PDF share.</p>
+          </div>
+        </div>
+        <div class="shot-card" onclick="openLightbox('./assets/Phone_4_Stock_PC_Sync_1080x1920.png', 'Android Mobile — Stock, Unlimited Drive Sync & Offline LAN Staff')">
+          <img src="./assets/Phone_4_Stock_PC_Sync_1080x1920.png" alt="Android Stock & PC Sync" />
+          <div class="shot-meta">
+            <span class="shot-tag">Android Mobile</span>
+            <h4>PC Sync &amp; LAN Staff</h4>
+            <p>Dedicated Drive folder, Batch/HSN search &amp; CA ZIP pack.</p>
+          </div>
+        </div>
+      </div>
     </div>
-  </main>
+  </section>
 
+  <!-- Feature Grid -->
+  <section id="features">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">All-In-One Business Suite</span>
+        <h2>Everything Your Shop Needs — Zero Clutter</h2>
+        <p>Built for Kirana stores, wholesalers, electronics, hardware, medical, garment &amp; distribution businesses.</p>
+      </div>
+
+      <div class="features-grid">
+        <div class="feat-card">
+          <div class="feat-icon">&#128214;</div>
+          <h3>Statement Udhar Khata</h3>
+          <p>Clean left/right statement view for customers &amp; suppliers with Split Pay (Cash + UPI + Bank), reminders, and WhatsApp PDF sharing.</p>
+        </div>
+        <div class="feat-card">
+          <div class="feat-icon">&#129534;</div>
+          <h3>GST &amp; Non-GST Billing</h3>
+          <p>Auto CGST/SGST/IGST invoices, purchase bills, estimates, returns, Box-to-Pcs unit conversions, UPI Pay QR &amp; 58mm/80mm thermal printing.</p>
+        </div>
+        <div class="feat-card">
+          <div class="feat-icon">&#128230;</div>
+          <h3>Stock, Batches &amp; HSN</h3>
+          <p>Search instantly by item name, SKU, barcode, HSN code, or batch number. Manage godowns, BOM, and low-stock alerts automatically.</p>
+        </div>
+        <div class="feat-card">
+          <div class="feat-icon">&#9729;&#65039;</div>
+          <h3>Unlimited Drive Attachments</h3>
+          <p>Attach bill photos, PDFs, and voice notes to Khata entries — synced via a dedicated <code>HisabKitabAttachments/</code> folder in your own Google Drive.</p>
+        </div>
+        <div class="feat-card">
+          <div class="feat-icon">&#128246;</div>
+          <h3>Offline Wi-Fi / LAN Staff</h3>
+          <p>Connect multiple shop staff counters on local Wi-Fi without internet. Works offline with auto-reconnect, unique staff bill tags &amp; safe stock merge.</p>
+        </div>
+        <div class="feat-card">
+          <div class="feat-icon">&#127897;&#65039;</div>
+          <h3>Offline Voice Assistant</h3>
+          <p>Ask for today's sales, profit, party udhaar, or low stock in English, Hindi, or Hinglish — plus optional Shop Soundbox payment voice alerts.</p>
+        </div>
+        <div class="feat-card">
+          <div class="feat-icon">&#128202;</div>
+          <h3>GST Reports &amp; CA ZIP Pack</h3>
+          <p>Export GSTR-1 JSON, GSTR-3B summary, HSN summary, Day Book, Sales/Purchase registers, and Profit &amp; Loss reports in 1 click.</p>
+        </div>
+        <div class="feat-card">
+          <div class="feat-icon">&#128196;</div>
+          <h3>Document &amp; PDF Tools</h3>
+          <p>Merge PDFs, convert bill photos to PDF, stamp/watermark business documents, and export complete JSON/Excel backups anytime.</p>
+        </div>
+        <div class="feat-card">
+          <div class="feat-icon">&#128274;</div>
+          <h3>Private &amp; PIN Protected</h3>
+          <p>Your ledger stays on your device and your own Google Drive. Protected by PIN lock, delete-password confirmation, and a 7-Day Recycle Bin.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Windows PC Desktop Spotlight -->
+  <section id="desktop" class="section-alt">
+    <div class="container">
+      <div class="pc-spotlight">
+        <div>
+          <span class="eyebrow" style="background: rgba(16,185,129,0.2); border-color: rgba(110,231,183,0.35); color: #a7f3d0;">Windows 10 &amp; 11 Desktop App</span>
+          <h2>Install on Your Shop Counter PC from Microsoft Store</h2>
+          <p>Built for high-volume billing counters with keyboard shortcuts (<code>Ctrl+K</code> quick search), direct LAN ESC/POS thermal printing (<code>TCP :9100</code>), 14-day automatic local rolling backups, Microsoft Store signing, and automatic updates.</p>
+          <div class="pc-pills">
+            <span>Ctrl+K Quick Search</span>
+            <span>ESC/POS Thermal :9100</span>
+            <span>14-Day Auto Backups</span>
+            <span>Zero Ads on PC</span>
+          </div>
+          <div class="store-buttons" style="margin-bottom:0;">
+            <a class="store-btn store-btn-play" href="https://apps.microsoft.com/detail/9MZRK0XW0WT3" target="_blank" rel="noopener" onclick="trackStoreClick('microsoft_store','pc_spotlight')">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="9.3" height="9.3" fill="#F25022"/><rect x="12.7" y="2" width="9.3" height="9.3" fill="#7FBA00"/><rect x="2" y="12.7" width="9.3" height="9.3" fill="#00A4EF"/><rect x="12.7" y="12.7" width="9.3" height="9.3" fill="#FFB900"/></svg>
+              <div><small>OFFICIAL MICROSOFT STORE</small><strong>Download for Windows PC</strong></div>
+            </a>
+          </div>
+        </div>
+        <div class="pc-shot">
+          <img src="./assets/PC_3_GST_Billing_Thermal_1920x1080.png" alt="Hisab Kitab &amp; GST Bill on Windows PC" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How Sync Works -->
+  <section id="how-it-works">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Seamless Multi-Device Workflow</span>
+        <h2>How Android Phone &amp; Windows PC Stay in Sync</h2>
+        <p>Your own Google Drive keeps Phone and PC merged automatically — zero third-party server lock-in.</p>
+      </div>
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-num">1</div>
+          <h4>Install on Android</h4>
+          <p>Download from Google Play and start adding parties, bills, stock, and bill photos offline.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">2</div>
+          <h4>Connect Your Gmail</h4>
+          <p>Sign in once inside <strong>Backup &amp; Drive</strong>. Entries &amp; attachments sync privately into your own Google Drive.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">3</div>
+          <h4>Install on Windows PC</h4>
+          <p>Install from <strong>Microsoft Store</strong> and sign in with the same Gmail — all data &amp; Pro status sync automatically.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">4</div>
+          <h4>Connect Shop Staff</h4>
+          <p>Turn ON <strong>Wi-Fi / LAN Staff</strong> so cashier counters bill simultaneously over shop Wi-Fi — even offline.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section id="pricing" class="section-alt">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Simple Pricing</span>
+        <h2>Start Free. Upgrade Anytime for Just ₹50/month.</h2>
+        <p>One Pro subscription on Google Play unlocks both your Android Phone and Windows PC automatically.</p>
+      </div>
+      <div class="pricing-grid">
+        <div class="price-card">
+          <h3>Free Forever</h3>
+          <div class="price-amount">₹0 <span>/ forever</span></div>
+          <div class="price-sub">No credit card required</div>
+          <ul class="check-list">
+            <li><span class="check-dot">&#10003;</span><span>Unlimited Parties &amp; Statement Udhar Khata</span></li>
+            <li><span class="check-dot">&#10003;</span><span>Unlimited GST &amp; Non-GST Sales, Purchase &amp; Estimates</span></li>
+            <li><span class="check-dot">&#10003;</span><span>Stock &amp; Inventory + Google Drive Backup &amp; Sync</span></li>
+            <li><span class="check-dot">&#10003;</span><span>Free 3-Hour Ad-Free Pass option inside Android app</span></li>
+          </ul>
+          <a class="nav-cta" style="text-align:center; margin-top:auto;" href="https://play.google.com/store/apps/details?id=com.LedgerMate.myapp" target="_blank" rel="noopener" onclick="trackStoreClick('google_play','pricing_free')">Download Free</a>
+        </div>
+
+        <div class="price-card featured">
+          <span class="best-badge">MOST POPULAR &bull; 1 BUSINESS</span>
+          <h3>Pro Ad-Free (Mobile + PC)</h3>
+          <div class="price-amount">₹50 <span>/ month</span></div>
+          <div class="price-sub">Or ₹500 / year (Save 2 months free!)</div>
+          <ul class="check-list">
+            <li><span class="check-dot">&#10003;</span><span><strong>100% Ad-Free</strong> on Android for your licensed business</span></li>
+            <li><span class="check-dot">&#10003;</span><span><strong>Auto-Unlocks Windows PC Pro Modules</strong> with same Gmail</span></li>
+            <li><span class="check-dot">&#10003;</span><span>Wi-Fi / LAN Multi-Staff, Expenses &amp; Staff Payroll</span></li>
+            <li><span class="check-dot">&#10003;</span><span>GST Suite, CA ZIP Pack, Batches/Godown/BOM &amp; PDF Tools</span></li>
+          </ul>
+          <a class="nav-cta" style="text-align:center; margin-top:auto;" href="https://play.google.com/store/apps/details?id=com.LedgerMate.myapp" target="_blank" rel="noopener" onclick="trackStoreClick('google_play','pricing_pro')">Subscribe via Google Play</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Frequently Asked Questions</span>
+        <h2>Common Questions Answered</h2>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item open">
+          <button class="faq-q" onclick="toggleFaq(this)">Does the app work without internet? <span class="faq-plus">+</span></button>
+          <div class="faq-a">Yes! Both the Android app and Windows PC app are 100% offline-first. You can create bills, record Udhar Khata entries, use the offline Voice Assistant, print thermal receipts, and run local Wi-Fi Staff billing with zero internet connection.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">How do I install the Windows PC app safely? <span class="faq-plus">+</span></button>
+          <div class="faq-a">Click the Microsoft Store button on this page to install directly on Windows 10 or Windows 11. Microsoft signs the package officially and delivers automatic updates with zero security warnings.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">If I buy Pro on Android, do I pay again on Windows PC? <span class="faq-plus">+</span></button>
+          <div class="faq-a">No! Subscribe once on Google Play and sign in with the exact same Gmail account on the Windows PC app — all Pro PC modules unlock automatically for your licensed business.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">Where is my business data stored? Is it safe? <span class="faq-plus">+</span></button>
+          <div class="faq-a">Your business records stay strictly on your own device and, when you enable Drive Sync, privately inside your own Google Drive account (<code>elanza_khata_backup.json</code> &amp; <code>HisabKitabAttachments/</code>).</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Final CTA -->
+  <section style="padding-top:10px;">
+    <div class="container">
+      <div class="cta-banner">
+        <h2>Ready to Upgrade Your Shop's Billing &amp; Khata?</h2>
+        <p>Download Hisab Kitab &amp; GST Bill free on Android and Windows PC today.</p>
+        <div class="store-buttons">
+          <a class="store-btn store-btn-play" href="https://play.google.com/store/apps/details?id=com.LedgerMate.myapp" target="_blank" rel="noopener" onclick="trackStoreClick('google_play','footer_cta')">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M3.6 2.3C3.2 2.7 3 3.3 3 4.1v15.8c0 .8.2 1.4.6 1.8l.1.1 9-9v-.2l-9-9-.1.1z" fill="#0EA5E9"/><path d="M15.7 15.7l-3-3v-.2l3-3 .1.1 3.6 2c1 .6 1 1.5 0 2.1l-3.6 2-.1 0z" fill="#F59E0B"/><path d="M15.8 15.6L12.7 12.5 3.6 21.6c.3.4.9.4 1.6 0l10.6-6z" fill="#EF4444"/><path d="M15.8 9.4L5.2 3.4c-.7-.4-1.3-.3-1.6 0l9.1 9.1 3.1-3.1z" fill="#10B981"/></svg>
+            <div><small>ANDROID</small><strong>Google Play</strong></div>
+          </a>
+          <a class="store-btn store-btn-ms" href="https://apps.microsoft.com/detail/9MZRK0XW0WT3" target="_blank" rel="noopener" onclick="trackStoreClick('microsoft_store','footer_cta')">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="9.3" height="9.3" fill="#F25022"/><rect x="12.7" y="2" width="9.3" height="9.3" fill="#7FBA00"/><rect x="2" y="12.7" width="9.3" height="9.3" fill="#00A4EF"/><rect x="12.7" y="12.7" width="9.3" height="9.3" fill="#FFB900"/></svg>
+            <div><small>WINDOWS 10/11</small><strong>Microsoft Store</strong></div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
   <footer>
-    <div>&copy; 2026 Hisab Kitab &amp; GST Bill. All rights reserved.</div>
-    <div style="margin-top: 8px;">
-      <a href="./index.html">Home</a>
-      <a href="./privacy.html">Privacy Policy</a>
-      <a href="./terms.html">Terms of Service</a>
+    <div class="container">
+      <div class="footer-grid">
+        <div style="display:flex; align-items:center; gap:12px;">
+          <img src="./assets/AppIcon_512x512.png" alt="Logo" style="width:36px; height:36px; border-radius:9px;" />
+          <div>
+            <strong style="color:#fff; display:block;">Hisab Kitab &amp; GST Bill</strong>
+            <span style="font-size:0.85rem;">Offline Khata, GST Billing &amp; Stock for Android + Windows PC</span>
+          </div>
+        </div>
+        <div class="footer-links">
+          <a href="https://play.google.com/store/apps/details?id=com.LedgerMate.myapp" target="_blank" rel="noopener" onclick="trackStoreClick('google_play','footer_link')">Google Play</a>
+          <a href="https://apps.microsoft.com/detail/9MZRK0XW0WT3" target="_blank" rel="noopener" onclick="trackStoreClick('microsoft_store','footer_link')">Microsoft Store</a>
+          <a href="./privacy.html">Privacy Policy</a>
+          <a href="./terms.html">Terms of Service</a>
+          <a href="mailto:qureshif070@gmail.com">Support</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Hisab Kitab &amp; GST Bill. All rights reserved.</span>
+        <span>Support: qureshif070@gmail.com</span>
+      </div>
     </div>
   </footer>
+
+  <!-- Full-Screen Image Lightbox -->
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <button class="lightbox-close" aria-label="Close">&times;</button>
+    <div class="lightbox-inner" onclick="event.stopPropagation()">
+      <img id="lb-img" src="" alt="Full preview" />
+      <div class="lightbox-cap" id="lb-cap"></div>
+    </div>
+  </div>
+
+  <script>
+    // Lightbox & Gallery Filter
+    function filterGallery(mode, btn) {
+      document.querySelectorAll('.gallery-filters .tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('gal-pc').classList.toggle('hidden', mode === 'mobile');
+      document.getElementById('gal-mobile').classList.toggle('hidden', mode === 'pc');
+    }
+    function openLightbox(src, cap) {
+      document.getElementById('lb-img').src = src;
+      document.getElementById('lb-cap').textContent = cap;
+      document.getElementById('lightbox').classList.add('open');
+    }
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('open');
+    }
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+    function toggleFaq(btn) { btn.parentElement.classList.toggle('open'); }
+
+    // Short Video Player 1: Creating a GST Bill (15 seconds loop)
+    const gstDemo = (() => {
+      const duration = 15000;
+      let elapsed = 0, playing = true;
+      const r1 = document.getElementById('gst-r1'), r2 = document.getElementById('gst-r2'),
+            r3 = document.getElementById('gst-r3'), tot = document.getElementById('gst-tot'),
+            toast = document.getElementById('gst-toast'), badge = document.getElementById('gst-step-badge'),
+            cap = document.getElementById('gst-cap'), prog = document.getElementById('gst-prog'),
+            timer = document.getElementById('gst-timer'), playBtn = document.getElementById('gst-play-btn');
+
+      function render() {
+        const s = elapsed / 1000;
+        r1.classList.toggle('show', s >= 0.8);
+        r2.classList.toggle('show', s >= 3.2);
+        r3.classList.toggle('show', s >= 5.8);
+        tot.classList.toggle('show', s >= 8.2);
+        toast.classList.toggle('show', s >= 11.2);
+        if (s < 3.2) { badge.textContent = 'Step 1/4'; cap.textContent = 'Step 1: Select GST party (Patel Supermart)...'; }
+        else if (s < 8.2) { badge.textContent = 'Step 2/4'; cap.textContent = 'Step 2: Add items in Box/Pcs with HSN & GST...'; }
+        else if (s < 11.2) { badge.textContent = 'Step 3/4'; cap.textContent = 'Step 3: CGST + SGST & UPI QR auto-calculated...'; }
+        else { badge.textContent = 'Done ✓'; cap.textContent = 'Step 4: GST Invoice shared & printed in 15 sec!'; }
+        prog.style.width = ((elapsed / duration) * 100) + '%';
+        const sec = Math.floor(s).toString().padStart(2, '0');
+        timer.textContent = '0:' + sec + ' / 0:15';
+      }
+      setInterval(() => {
+        if (!playing) return;
+        elapsed = (elapsed + 200) % duration;
+        render();
+      }, 200);
+      render();
+      return {
+        toggle() { playing = !playing; playBtn.textContent = playing ? 'Pause' : 'Play'; },
+        restart() { elapsed = 0; playing = true; playBtn.textContent = 'Pause'; render(); },
+        seek(e) {
+          const rect = e.currentTarget.getBoundingClientRect();
+          elapsed = Math.max(0, Math.min(duration - 100, ((e.clientX - rect.left) / rect.width) * duration));
+          render();
+        }
+      };
+    })();
+
+    // Short Video Player 2: Offline Voice Assistant (14 seconds loop)
+    const voiceDemo = (() => {
+      const duration = 14000;
+      let elapsed = 0, playing = true;
+      const wave = document.getElementById('vc-wave'), status = document.getElementById('vc-status'),
+            userMsg = document.getElementById('vc-user'), ans = document.getElementById('vc-ans'),
+            acts = document.getElementById('vc-acts'), badge = document.getElementById('vc-step-badge'),
+            cap = document.getElementById('vc-cap'), prog = document.getElementById('vc-prog'),
+            timer = document.getElementById('vc-timer'), playBtn = document.getElementById('vc-play-btn');
+
+      function render() {
+        const s = elapsed / 1000;
+        wave.classList.toggle('active', s < 5.5);
+        userMsg.classList.toggle('show', s >= 2.2);
+        ans.classList.toggle('show', s >= 5.6);
+        acts.style.opacity = s >= 9.0 ? '1' : '0';
+        if (s < 2.2) {
+          status.textContent = 'Listening (English / Hindi / Hinglish)...';
+          badge.textContent = 'Listening...';
+          cap.textContent = 'Step 1: Tap Voice Mic — works 100% offline...';
+        } else if (s < 5.6) {
+          status.textContent = 'Heard speech in Hinglish — matching local DB...';
+          badge.textContent = 'Processing';
+          cap.textContent = 'Step 2: Speak naturally: "Aaj ki bikri & Ramesh udhaar?"';
+        } else if (s < 9.0) {
+          status.textContent = 'Answered in 0 ms • Soundbox Speaking!';
+          badge.textContent = '0 ms Offline';
+          cap.textContent = 'Step 3: Instant Sales + Party Udhar card & voice reply!';
+        } else {
+          status.textContent = 'Ready for 1-tap Bill or WhatsApp Reminder';
+          badge.textContent = 'Action Ready';
+          cap.textContent = 'Step 4: Tap "+ Sale Bill" or "WhatsApp Reminder" directly!';
+        }
+        prog.style.width = ((elapsed / duration) * 100) + '%';
+        const sec = Math.floor(s).toString().padStart(2, '0');
+        timer.textContent = '0:' + sec + ' / 0:14';
+      }
+      setInterval(() => {
+        if (!playing) return;
+        elapsed = (elapsed + 200) % duration;
+        render();
+      }, 200);
+      render();
+      return {
+        toggle() { playing = !playing; playBtn.textContent = playing ? 'Pause' : 'Play'; },
+        restart() { elapsed = 0; playing = true; playBtn.textContent = 'Pause'; render(); },
+        seek(e) {
+          const rect = e.currentTarget.getBoundingClientRect();
+          elapsed = Math.max(0, Math.min(duration - 100, ((e.clientX - rect.left) / rect.width) * duration));
+          render();
+        }
+      };
+    })();
+  </script>
 </body>
 </html>
